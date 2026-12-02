@@ -983,7 +983,13 @@ a.av-book:focus-visible{outline:3px solid var(--av-terra);outline-offset:4px}
 .pv-tag{position:fixed;z-index:99;right:12px;bottom:12px;background:#cc351c;color:#fff;font:600 12px/1 sans-serif;padding:8px 12px;border-radius:99px}
 .pv-mark{outline:3px dashed #cc351c;outline-offset:6px;border-radius:16px;position:relative}
 .pv-mark::after{content:"NOVO: vídeo de depoimento";position:absolute;top:-14px;left:12px;background:#cc351c;color:#fff;font:700 11px/1 sans-serif;padding:5px 9px;border-radius:99px;z-index:3}
-@media(max-width:767px){.pv-video{grid-template-columns:1fr;gap:26px;justify-items:center;text-align:center}.pv-video__frame{width:min(300px,100%)}}
+
+.pv-books{margin-top:26px}.pv-books__row{display:flex;gap:16px;margin-bottom:14px}
+.pv-book{margin:0;width:110px;aspect-ratio:2/3;border-radius:6px;overflow:hidden;box-shadow:0 10px 22px rgba(13,55,90,.25);background:#fff}
+.pv-book img{width:100%;height:100%;object-fit:cover;display:block}
+.pv-book--pend{display:flex;align-items:center;justify-content:center;text-align:center;border:2px dashed #cc351c;box-shadow:none;background:transparent;font:600 10px/1.4 sans-serif;color:#cc351c}
+.pv-books__txt{font-size:.95em;margin:0}
+@media(max-width:767px){.pv-books__row{justify-content:center}.pv-video{grid-template-columns:1fr;gap:26px;justify-items:center;text-align:center}.pv-video__frame{width:min(300px,100%)}}
 </style></head><body class="av-page" id="top"><header class="av-header"><div class="av-wrap">
   <a class="av-logo" href="#topo" aria-label="Aldeia Literária, ir para o topo"></a>
   <nav class="av-nav" aria-label="Principal"><a href="#professores">Quem conduz</a><a href="#jornada">Jornada</a><a href="#duvidas">Dúvidas</a><a class="av-nav__keep" href="sobre.html">Sobre</a><a class="av-nav__keep" href="https://aaldeialiteraria.com.br/blog/">Blog</a></nav>
@@ -1010,7 +1016,7 @@ a.av-book:focus-visible{outline:3px solid var(--av-terra);outline-offset:4px}
 <section class="av-stats"><div class="av-wrap"><div class="av-stats__card av-reveal"><div class="av-stats__grid">
   <div class="av-stat"><strong data-count="400" data-prefix="+">+400</strong><span>escritores estudaram aqui</span></div>
   <div class="av-stat"><strong data-count="120">120</strong><span>horas de curso</span></div>
-  <div class="av-stat"><strong data-count="18">18</strong><span>meses de acompanhamento da escrita,<br>do início à finalização do livro</span></div>
+  <div class="av-stat"><strong data-count="18">18</strong><span>meses de curso</span></div>
 </div></div></div></section>
 
 <!-- LIVROS ESCRITOS AQUI -->
@@ -1159,7 +1165,10 @@ a.av-book:focus-visible{outline:3px solid var(--av-terra);outline-offset:4px}
 <section class="av-section" id="depoimentos"><div class="av-wrap">
   <div class="av-center av-reveal"><h2 class="av-h2">O que dizem as pessoas da Aldeia</h2></div>
 <div class="pv-video av-reveal is-in pv-mark"><div class="pv-video__frame"><iframe src="https://player.vimeo.com/video/1151970334?h=2cedff881f&amp;title=0&amp;byline=0&amp;portrait=0" allow="autoplay; fullscreen; picture-in-picture" loading="lazy" title="Depoimento Aldeia Literária, Amanda Gambogi"></iframe></div>
-<div class="pv-video__txt"><h3>Ouça de quem já escreveu aqui</h3><p>Um minuto com quem já passou pela Aldeia.</p><span class="pv-video__who">Amanda Gambogi</span></div></div>
+<div class="pv-video__txt"><h3>Ouça de quem já escreveu aqui</h3><p>Um minuto com quem já passou pela Aldeia.</p><span class="pv-video__who">Amanda Gambogi</span><div class="pv-books"><div class="pv-books__row">
+<figure class="pv-book"><img src="assets/img/livro-amanda-entre-sangues-e-destinos.webp" alt="Capa do livro Entre Sangues e Destinos, de Amanda Gambogi" width="150" height="225" loading="lazy"></figure>
+<figure class="pv-book pv-book--pend"><span>capa de<br>Anarriê<br>(aguardando a imagem)</span></figure></div>
+<p class="pv-books__txt">Autora publicada pela <strong>Editora Sunbee</strong> e agenciada pela <strong>MAG</strong>, uma das maiores agências literárias do Brasil.</p></div></div></div>
   <div class="av-quotes">
     <figure class="av-reveal av-quote av-quote--lead"><blockquote><p>Camila, queria agradecer por essas aulas. Minha mente evoluiu muito com essas descobertas, mas o mais importante é que eu consegui me encontrar na escrita, ter paciência comigo mesmo e me cobrar menos. Obrigado por ser tão lendária, a escrita tem um lugar no meu coração e agora irá desbravar o mundo comigo!</p></blockquote><figcaption><strong>Jader Emmanuel</strong></figcaption></figure>
     <figure class="av-reveal av-quote"><blockquote><p>uma das coisas mais daora da aldeia (pra mim) é vc perceber q vc n ta sozinha e tem MT gnt kakak como vc</p></blockquote><figcaption><strong>Carlos Thomaz Evangelista</strong></figcaption></figure>
