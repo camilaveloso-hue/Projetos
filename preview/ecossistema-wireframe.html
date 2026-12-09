@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Hipótese: ecossistema e árvore do site da Aldeia Literária (3 produtos)</title>
+<style>
+:root{--navy:#0D3756;--navy-d:#082640;--terra:#CC351C;--bg:#F1F5F9;--ink:#26303B;--line:rgba(13,55,86,.18);--green:#0a7a3c;--gold:#b7791f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Georgia,"Iowan Old Style",serif}
+.wrap{max-width:1120px;margin:0 auto;padding:24px 20px 90px}
+h1,h2,h3,h4{font-family:Georgia,serif;color:var(--navy);line-height:1.2}
+h1{font-size:30px;margin:8px 0 4px}
+h2{font-size:23px;margin:54px 0 6px}
+.sub{color:#51606d;margin:0 0 16px}
+.ui{font-family:system-ui,sans-serif}
+.tag{display:inline-block;font:700 11px/1 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;background:var(--terra);color:#fff;padding:5px 9px;border-radius:99px}
+.tag.grey{background:#6b7a88}.tag.navy{background:var(--navy)}
+.note{background:#fff;border-left:4px solid var(--terra);padding:12px 16px;border-radius:6px;font:14px/1.5 system-ui,sans-serif;margin:14px 0}
+.frame{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:14px 0 6px;box-shadow:0 6px 24px rgba(13,55,86,.08)}
+.bar{display:flex;align-items:center;gap:18px;padding:14px 20px;border-bottom:1px solid var(--line);font:600 14px system-ui,sans-serif;flex-wrap:wrap}
+.logo{font:700 18px Georgia,serif;color:var(--navy);margin-right:auto}
+.bar .cta{background:var(--terra);color:#fff;padding:9px 14px;border-radius:99px}
+.bar .out{border:1.5px solid var(--navy);color:var(--navy);padding:7px 12px;border-radius:99px}
+.hero{background:var(--navy);color:#fff;padding:50px 28px;text-align:center}
+.hero h3{color:#fff;font-size:31px;margin:0 0 8px}
+.hero p{margin:0 auto 18px;max-width:600px;opacity:.92}
+.hero .small{font:13px system-ui;opacity:.8;margin-top:12px}
+.btn{display:inline-block;font:700 13px system-ui,sans-serif;padding:11px 18px;border-radius:99px;background:var(--navy);color:#fff;margin:3px}
+.btn.t{background:var(--terra)}.btn.w{background:#fff;color:var(--navy)}
+.sect{padding:28px}
+.sect+.sect{border-top:1px solid var(--line)}
+.sect.alt{background:var(--bg)}
+.sect h3{margin:0 0 4px;font-size:21px}
+.strip{display:flex;gap:28px;justify-content:center;flex-wrap:wrap;font:600 14px system-ui;color:var(--navy);padding:16px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:16px}
+.card{border:1px solid var(--line);border-radius:18px;padding:20px;background:#fff;position:relative}
+.card.rec{border:2px solid var(--terra)}
+.badge{position:absolute;top:-11px;left:16px;background:var(--terra);color:#fff;font:700 11px system-ui;letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;border-radius:99px}
+.card .step{font:700 11px system-ui;letter-spacing:.1em;text-transform:uppercase;color:var(--terra)}
+.card h4{margin:6px 0 2px;font-size:19px}
+.card .who{font:italic 15px Georgia;color:#51606d;margin-bottom:8px}
+.card .price{font:700 22px system-ui;color:var(--navy)}
+.card .price small{font:500 13px system-ui;color:#51606d}
+.card ul{padding-left:18px;margin:8px 0 14px;font-size:15px}
+.ghost{border:2px dashed #aab5c0;background:transparent;color:#6b7a88;text-align:center}
+.steps{display:flex;gap:10px;align-items:stretch;flex-wrap:wrap;margin-top:14px}
+.steps .s{flex:1 1 200px;border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:#fff;font:14px/1.45 system-ui}
+.steps .s b{display:block;font:700 16px Georgia;color:var(--navy);margin-bottom:2px}
+.steps .arr{align-self:center;font:700 22px system-ui;color:var(--terra)}
+.ph{background:repeating-linear-gradient(45deg,#e6ecf2,#e6ecf2 10px,#eef2f6 10px,#eef2f6 20px);border-radius:10px;color:#6b7a88;font:600 13px system-ui;display:flex;align-items:center;justify-content:center;min-height:90px;text-align:center;padding:8px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:12px}
+table{width:100%;border-collapse:collapse;font:14px/1.45 system-ui,sans-serif;background:#fff}
+th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+th{background:var(--navy);color:#fff}
+td.y{color:var(--green);font-weight:700}td.n{color:#9a2a17;font-weight:700}
+pre{background:var(--navy-d);color:#e8eef4;padding:18px 20px;border-radius:12px;overflow:auto;font:13px/1.65 ui-monospace,Menlo,Consolas,monospace}
+.ladder{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:16px 0}
+.ladder .p{background:#fff;border:1px solid var(--line);border-top:6px solid var(--navy);border-radius:12px;padding:16px;font:14px/1.5 system-ui}
+.ladder .p:nth-child(1){border-top-color:var(--gold)}.ladder .p:nth-child(2){border-top-color:#2b7aa8}.ladder .p:nth-child(3){border-top-color:var(--terra)}
+.ladder h4{margin:0 0 2px;font-size:18px}
+.ladder .pr{font:700 20px system-ui;color:var(--navy);margin:4px 0}
+.bridge{font:13px/1.5 system-ui;color:#51606d;background:#fff;border:1px dashed #aab5c0;border-radius:10px;padding:10px 14px;margin:6px 0}
+.journey{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:12px 0}
+.journey h4{margin:0 0 8px;font-size:17px}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font:13px system-ui}
+.flow span.b{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 10px}
+.flow span.b.e{background:var(--navy);color:#fff;border-color:var(--navy)}
+.flow span.b.p{background:var(--terra);color:#fff;border-color:var(--terra)}
+.flow i{font-style:normal;color:var(--terra);font-weight:700}
+.warn{display:grid;gap:10px}
+.warn div{background:#fff;border-left:4px solid var(--gold);padding:12px 16px;border-radius:6px;font:14px/1.5 system-ui}
+.warn b{color:var(--navy)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<span class="tag">Hipótese · nomes genéricos · sem preços fechados</span>
+<h1>Aldeia Literária com três produtos: ecossistema, home e árvore do site</h1>
+<p class="sub">Premissa: o curso gravado <b>não</b> é o conteúdo da Aldeia, e o Clube do Livro é a porta de entrada. O aulão de R$ 50 saiu da escada.</p>
+
+<h2>1. O ecossistema (a escada)</h2>
+<p class="sub">Três produtos, três cobranças diferentes, um objetivo por degrau. É possível entrar em qualquer degrau; a escada só organiza o que o site sugere.</p>
+<div class="ladder">
+  <div class="p"><span class="tag grey">Degrau 1 · Ler e participar</span><h4>[Clube do Livro]</h4><div class="pr">R$ 69,90<small style="font:500 13px system-ui"> /mês</small></div>Assinatura, cancela quando quiser.<br>Livro do mês, encontros, comunidade.<br><b>Papel:</b> porta de entrada barata, cria hábito e comunidade.</div>
+  <div class="p"><span class="tag navy">Degrau 2 · Aprender no seu ritmo</span><h4>[Curso Gravado]</h4><div class="pr">R$ 100<small style="font:500 13px system-ui"> /mês</small></div>Assinatura, cancela quando quiser.<br>Aulas gravadas; sem ao vivo nem feedback individual.<br><b>Papel:</b> testar a escrita sem compromisso.</div>
+  <div class="p"><span class="tag">Degrau 3 · Ser acompanhado</span><h4>[Programa da Aldeia]</h4><div class="pr">R$ 200<small style="font:500 13px system-ui"> /mês · contrato ~18 meses</small></div>Turmas com abertura de matrícula. Ao vivo, feedback individual, comunidade de turma, certificado.<br><b>Papel:</b> produto principal.</div>
+</div>
+<div class="bridge"><b>Ponte 1 (Clube → Curso):</b> depois de 2 ou 3 meses, convite "agora escreva o seu" (hipótese; só funciona se o clube tiver um olhar de quem escreve).</div>
+<div class="bridge"><b>Ponte 2 (Curso → Programa):</b> depois de algumas aulas e atividades, convite com abatimento na matrícula, aproveitando o mecanismo que já existe hoje (matrícula de R$ 105).</div>
+<div class="bridge"><b>Ponte 3 (Programa → Clube):</b> aluno do Programa recebe o Clube incluído? (hipótese de retenção e de prova social; decisão sua).</div>
+<div class="bridge"><b>Entradas diretas:</b> quem chega do Google por "curso de escrita criativa para iniciantes" já vai direto à página do Programa, sem passar pelo Clube.</div>
+<p class="ui" style="font-size:14px;color:#51606d">Contas de apoio (hipótese): Clube R$ 69,90 × 12 = R$ 838,80/ano · Curso gravado R$ 100 × 12 = R$ 1.200/ano · Programa R$ 200 × 18 ≈ R$ 3.600 (sem matrícula; hoje o site fala em 18 × R$ 199 + R$ 105).</p>
+
+<h2>2. A árvore do site</h2>
+<pre>aaldeialiteraria.com.br
+├─ /                                 HOME = a escola (3 portas + trilha)
+│
+├─ /clube-do-livro/                  PRODUTO 1: landing do clube (R$ 69,90/mês)
+│   ├─ /clube-do-livro/livro-do-mes/        vitrine pública do livro do mês (também atrai busca)
+│   └─ [assinar]                            checkout externo
+│
+├─ /curso-gravado/                   PRODUTO 2: landing do curso gravado (R$ 100/mês)
+│   ├─ /curso-gravado/aulas/                grade de aulas (o que se aprende)
+│   └─ [assinar]                            checkout externo
+│
+├─ /programa-aldeia/                 PRODUTO 3: landing do programa principal
+│   │                                       (hoje é a home atual: vendas, FAQ, preço, certificado)
+│   ├─ /programa-aldeia/jornada/            módulos e aulas
+│   ├─ /programa-aldeia/certificado/        extensão universitária, Anhanguera
+│   └─ [lista de espera / matrícula]        Tally hoje; matrícula quando a turma abrir
+│
+├─ /trilha/                          "Escolha seu caminho": os 3 produtos lado a lado
+├─ /por-onde-comecar/                guia de 3 perguntas que recomenda um produto
+│
+├─ /sobre/  (Sobre ▾)                história da escola
+│   ├─ /professores/                        lista + páginas individuais (Camila, Laura, Lucas, Lavínia, Ana)
+│   └─ /imprensa/
+├─ /blog/                            3 categorias que apontam para os 3 produtos:
+│   ├─ /blog/ler/                           → Clube do Livro
+│   ├─ /blog/escrever/                      → Curso Gravado
+│   └─ /blog/publicar/                      → Programa
+│
+├─ /entrar/                          área do aluno (plataforma externa; necessária em assinatura)
+└─ /ajuda/                           (rodapé)
+    ├─ /ajuda/cancelar-clube-e-curso-gravado/    cancela quando quiser: passo a passo
+    ├─ /ajuda/cancelamento-programa/             regras do contrato (a atual política de cancelamento)
+    └─ /ajuda/privacidade/  /ajuda/termos/</pre>
+<div class="note"><b>Regra de organização:</b> um produto = uma pasta com landing própria, com a mesma ordem de blocos em todas (item 4). Produto novo no futuro = pasta nova + cartão na home + coluna na tabela da trilha. É isso que dá escala.</div>
+
+<h2>3. A home (alternativa)</h2>
+<p class="sub">A home vira a escola: apresenta a Aldeia e deixa a pessoa escolher a porta pela situação dela. O Clube vem com selo "Melhor para começar", mas as três portas são visíveis (quem já quer o Programa não precisa passar pelo Clube).</p>
+<div class="frame">
+  <div class="bar"><div class="logo">Aldeia Literária</div><span>Clube do Livro</span><span>Cursos ▾</span><span>Por onde começar</span><span>Blog</span><span>Sobre ▾</span><span class="out">Entrar</span><span class="cta">Começar pelo Clube</span></div>
+  <div class="hero"><h3>Aldeia Literária: escola para escritores iniciantes</h3><p>Leia, aprenda e escreva com quem já ajudou mais de 400 escritores a sair do rascunho.</p><span class="btn t">Começar pelo Clube · R$ 69,90/mês</span><span class="btn w">Ver todos os caminhos</span><div class="small">Clube e curso gravado: cancele quando quiser.</div></div>
+  <div class="strip"><span>+400 escritores</span><span>Livros escritos aqui</span><span>Professores mestres e doutores</span><span>Certificado Anhanguera no Programa</span></div>
+
+  <div class="sect"><h3>Por onde você quer começar?</h3><p class="sub" style="margin:0">Escolha pela sua situação. Dá para mudar de caminho depois.</p>
+    <div class="cards">
+      <div class="card rec"><span class="badge">Melhor para começar</span><div class="step">Leia e participe</div><h4>[Clube do Livro]</h4><div class="who">"Quero ler, conversar e conhecer gente que escreve."</div><div class="price">R$ 69,90 <small>/mês · cancele quando quiser</small></div><ul><li>Livro do mês, lido com olhar de escritor</li><li>Encontros e comunidade</li></ul><span class="btn t">Entrar no Clube</span></div>
+      <div class="card"><div class="step">Aprenda no seu ritmo</div><h4>[Curso Gravado]</h4><div class="who">"Quero aprender a escrever, mas sem horário fixo."</div><div class="price">R$ 100 <small>/mês · cancele quando quiser</small></div><ul><li>Aulas gravadas, assista quando puder</li><li>Sem feedback individual nem aula ao vivo</li></ul><span class="btn">Ver o curso gravado</span></div>
+      <div class="card"><div class="step">Seja acompanhado até o livro</div><h4>[Programa da Aldeia]</h4><div class="who">"Quero terminar meu livro com professores e turma."</div><div class="price">R$ 200 <small>/mês · contrato de ~18 meses</small></div><ul><li>Aula ao vivo e feedback individual</li><li>Certificado emitido pela Anhanguera</li><li>Matrículas abrem em janeiro de 2027</li></ul><span class="btn">Ver o Programa</span></div>
+    </div>
+    <p class="ui" style="font-size:14px;margin:14px 0 0"><u style="color:var(--navy)">Não sei qual escolher → Por onde começar</u> &nbsp;·&nbsp; <u style="color:var(--navy)">Comparar os três lado a lado → Trilha</u></p>
+  </div>
+
+  <div class="sect alt"><h3>Como a trilha funciona</h3>
+    <div class="steps"><div class="s"><b>1. Leia</b>Entre no Clube, ganhe ritmo e comunidade.</div><div class="arr">→</div><div class="s"><b>2. Aprenda</b>Teste a escrita com o curso gravado.</div><div class="arr">→</div><div class="s"><b>3. Escreva e publique</b>No Programa, com professores, feedback e turma.</div></div>
+    <p class="ui" style="font-size:13px;color:#51606d;margin:10px 0 0">Você pode entrar em qualquer degrau.</p>
+  </div>
+
+  <div class="sect"><h3>Livros escritos aqui</h3><div class="cols"><div class="ph">capas dos livros de alunos (já existe)</div><div class="ph">capa</div><div class="ph">capa</div><div class="ph">capa</div></div></div>
+  <div class="sect alt"><h3>Quem conduz</h3><div class="cols"><div class="ph">Camila Veloso · fundadora</div><div class="ph">Laura Marques</div><div class="ph">Lucas Oliveira</div><div class="ph">Lavínia Neres · Ana Ribeiro</div></div></div>
+  <div class="sect"><h3>O que dizem as pessoas da Aldeia</h3><div class="cols"><div class="ph">depoimento · aluno do Programa</div><div class="ph">depoimento · membro do Clube</div><div class="ph">depoimento · curso gravado</div></div></div>
+  <div class="sect alt"><h3>Não sabe qual escolher?</h3><p class="ui" style="font-size:14px;margin:0">3 perguntas (o que você quer, quanto tempo tem, se quer feedback) → recomendação. &nbsp;<span class="btn">Fazer o guia</span></p></div>
+  <div class="sect"><h3>Do blog</h3><div class="cols"><div class="ph">Ler · leva ao Clube</div><div class="ph">Escrever · leva ao Curso gravado</div><div class="ph">Publicar · leva ao Programa</div></div></div>
+  <div class="sect alt"><h3>Perguntas frequentes</h3><p class="ui" style="font-size:14px;margin:0">O que é cada produto · qual a diferença · como cancelar · quando abre a próxima turma · tem certificado.</p></div>
+  <div class="sect" style="background:var(--navy);color:#fff;text-align:center"><h3 style="color:#fff">O chamado já chegou.</h3><span class="btn t">Começar pelo Clube</span><span class="btn w">Entrar na lista do Programa</span></div>
+  <div class="sect alt ui" style="font-size:13px"><b>Rodapé:</b> Clube · Curso gravado · Programa · Trilha · Por onde começar · Professores · Sobre · Imprensa · Blog · Entrar · Ajuda (cancelamento por produto, privacidade, termos) · Instagram · TikTok · CNPJ</div>
+</div>
+<div class="note"><b>Variante da home:</b> trocar o botão do hero por "Ver todos os caminhos" e tirar o selo "Melhor para começar". Deixa as três portas em pé de igualdade; mais neutra, converte menos para o Clube.<br><b>Menu:</b> 5 itens + Entrar + botão. O botão do topo muda de "Entrar na lista de espera" (só serve a um produto) para "Começar pelo Clube".</div>
+
+<h2>4. Páginas internas</h2>
+<h3>4.1 Página de cada produto (mesma ordem de blocos nas três)</h3>
+<div class="frame"><div class="sect">
+<div class="cols">
+<div class="ph" style="min-height:70px">1 · Hero: promessa, preço, botão</div>
+<div class="ph" style="min-height:70px">2 · Para quem é (e para quem não é)</div>
+<div class="ph" style="min-height:70px">3 · O que está incluído</div>
+<div class="ph" style="min-height:70px">4 · Como funciona (primeira semana)</div>
+<div class="ph" style="min-height:70px">5 · Quem conduz</div>
+<div class="ph" style="min-height:70px">6 · Depoimentos do produto</div>
+<div class="ph" style="min-height:70px">7 · Compare com os outros degraus</div>
+<div class="ph" style="min-height:70px">8 · Preço, cancelamento, FAQ</div>
+<div class="ph" style="min-height:70px">9 · Próximo degrau (ponte)</div>
+</div></div></div>
+<p class="sub">O bloco 9 é o que faz a escada funcionar: no Clube, "quer escrever o seu?" leva ao Curso gravado; no Curso gravado, "quer feedback e turma?" leva ao Programa.</p>
+
+<h3>4.2 /trilha/ (comparador)</h3>
+<div class="frame"><div class="sect">
+<table>
+<tr><th></th><th>[Clube do Livro]</th><th>[Curso Gravado]</th><th>[Programa da Aldeia]</th></tr>
+<tr><td>Para quem</td><td>Quem quer ler e conviver</td><td>Quem quer aprender no seu ritmo</td><td>Quem quer terminar o livro com acompanhamento</td></tr>
+<tr><td>Preço</td><td>R$ 69,90/mês</td><td>R$ 100/mês</td><td>R$ 200/mês (~18 meses)</td></tr>
+<tr><td>Compromisso</td><td class="y">Cancele quando quiser</td><td class="y">Cancele quando quiser</td><td>Contrato com prazo; turma</td></tr>
+<tr><td>Aula ao vivo</td><td class="n">Não</td><td class="n">Não</td><td class="y">Sim, toda semana</td></tr>
+<tr><td>Feedback individual no seu texto</td><td class="n">Não</td><td class="n">Não</td><td class="y">Sim</td></tr>
+<tr><td>Comunidade</td><td class="y">Sim (clube)</td><td>[a definir]</td><td class="y">Sim (turma)</td></tr>
+<tr><td>Certificado Anhanguera</td><td class="n">Não</td><td class="n">Não</td><td class="y">Sim</td></tr>
+<tr><td>Quando entrar</td><td>Agora</td><td>Agora</td><td>Quando a turma abrir</td></tr>
+</table></div></div>
+
+<h3>4.3 /por-onde-comecar/ (guia)</h3>
+<div class="frame"><div class="sect">
+<div class="cols">
+<div class="card"><b>Pergunta 1</b><br>O que você quer agora?<ul><li>Ler e conhecer gente → <b>Clube</b></li><li>Aprender a escrever → <b>Curso gravado</b></li><li>Terminar um livro → <b>Programa</b></li></ul></div>
+<div class="card"><b>Pergunta 2</b><br>Você tem horário fixo toda semana?<ul><li>Não → Clube ou Curso gravado</li><li>Sim → Programa</li></ul></div>
+<div class="card"><b>Pergunta 3</b><br>Quer feedback de professor no seu texto?<ul><li>Sim → Programa</li><li>Ainda não → Curso gravado</li></ul></div>
+</div><p class="ui" style="font-size:13px;color:#51606d;margin:12px 0 0">Resultado: recomendação em 1 produto + link para a trilha. Já existe hoje a página "Como escolher um curso", que serve de base.</p></div></div>
+
+<h2>5. O caminho do usuário</h2>
+<div class="journey"><h4>A · "Gosto de ler, nunca escrevi" (rede social → Clube → Programa)</h4>
+<div class="flow"><span class="b e">Instagram / TikTok</span><i>→</i><span class="b">Home</span><i>→</i><span class="b">/clube-do-livro/</span><i>→</i><span class="b p">Assina R$ 69,90</span><i>→</i><span class="b">Comunidade, livro do mês</span><i>→</i><span class="b">Mês 2 ou 3: convite "escreva o seu"</span><i>→</i><span class="b">/curso-gravado/</span><i>→</i><span class="b p">Assina R$ 100</span><i>→</i><span class="b">Convite com abatimento</span><i>→</i><span class="b p">/programa-aldeia/ · matrícula</span></div></div>
+<div class="journey"><h4>B · "Quero um curso de escrita criativa" (Google → Programa direto)</h4>
+<div class="flow"><span class="b e">Google</span><i>→</i><span class="b">/programa-aldeia/ (landing SEO)</span><i>→</i><span class="b p">Lista de espera / matrícula</span></div>
+<div class="flow" style="margin-top:6px"><span class="b">Se hesita no preço ou no prazo:</span><i>→</i><span class="b">/trilha/</span><i>→</i><span class="b">/curso-gravado/ ou /clube-do-livro/</span><i>→</i><span class="b">volta ao Programa depois</span></div></div>
+<div class="journey"><h4>C · "Quero testar sem me prender" (blog → Curso gravado → Programa)</h4>
+<div class="flow"><span class="b e">Post em /blog/escrever/</span><i>→</i><span class="b">/curso-gravado/</span><i>→</i><span class="b p">Assina R$ 100</span><i>→</i><span class="b">Após algumas aulas: oferta de acompanhamento</span><i>→</i><span class="b p">/programa-aldeia/</span></div></div>
+<div class="journey"><h4>D · "Não sei qual escolher"</h4>
+<div class="flow"><span class="b e">Home ou menu</span><i>→</i><span class="b">/por-onde-comecar/ (3 perguntas)</span><i>→</i><span class="b">Recomendação</span><i>→</i><span class="b p">Página do produto</span></div></div>
+<div class="journey"><h4>E · Quem já é aluno (retenção)</h4>
+<div class="flow"><span class="b e">/entrar/</span><i>→</i><span class="b">Área do aluno</span><i>→</i><span class="b">Próximo degrau, indicação de amigo, Clube incluído (hipótese)</span></div></div>
+
+<h2>6. Pontos de atenção da hipótese</h2>
+<div class="warn">
+<div><b>1. A ponte Clube → escrita é a mais frágil.</b> Quem entra para ler quer ler, e escrever é outro desejo. Para o Clube funcionar como porta, ele precisa de um olhar de quem escreve (ler como escritor, bastidores, um exercício por livro). Teste barato: perguntar à sua lista quantos já escrevem ou querem escrever.</div>
+<div><b>2. Canibalização entre o Gravado e o Programa.</b> R$ 100 sem contrato ao lado de R$ 200 com contrato de ~18 meses faz o Programa parecer "o mesmo curso, mais caro". A diferença precisa estar clara e visível: ao vivo, feedback individual, turma, certificado (tabela da trilha). O contrato deve ser justificado ("tem turma e acompanhamento"), não escondido. Hoje a política de cancelamento do Programa tem retenção e multa; ao lado de produtos "cancele quando quiser" isso fica em evidência.</div>
+<div><b>3. "Aldeia Literária" é a escola e também o produto principal.</b> Com três produtos, "a Aldeia Literária" vira ambígua. Sugestão: a escola fica com o nome, e o produto principal ganha nome próprio (o curso já se chama "Escrita Criativa: Desenvolvimento e Prática"). O Gravado e o Clube também entram como "[nome] · da Aldeia Literária".</div>
+<div><b>4. Três modelos de cobrança.</b> Clube e Gravado são assinatura contínua (sempre abertos). O Programa é por turma, com matrícula e abertura em ciclos. A home precisa dizer "agora" para os dois primeiros e "janeiro de 2027" para o terceiro; os botões também diferem (Assinar × Lista de espera).</div>
+<div><b>5. Operação que o site passa a exigir.</b> Área de login (/entrar/), cobrança recorrente, suporte e uma política de cancelamento fácil por produto. A plataforma de venda ainda não foi escolhida; isso pesa mais na decisão do que o desenho do site.</div>
+<div><b>6. SEO.</b> Hoje a home concentra o ranking para "curso de escrita criativa para iniciantes". Mover a venda para /programa-aldeia/ exige redirecionamento 301, canonical e Search Console. Faça depois que as matrículas fecharem, como combinamos. Observação: o texto no ar ainda mostra "Escola de Escrita Criativa" no H1, enquanto o repositório já tem "Escola para escritores iniciantes" (versão a publicar).</div>
+</div>
+</div>
+</body>
+</html>
