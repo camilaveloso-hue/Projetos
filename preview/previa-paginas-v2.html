@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Prévia das páginas (hipótese v2): Aldeia Literária</title>
+<style>
+:root{--navy:#0D3756;--navy-d:#082640;--terra:#CC351C;--bg:#F1F5F9;--ink:#26303B;--line:rgba(13,55,86,.18);--gold:#b7791f;--blue:#2b7aa8;--green:#0a7a3c}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+body{margin:0;background:#e4e9ef;color:var(--ink);font:16px/1.55 Georgia,"Iowan Old Style",serif}
+h1,h2,h3,h4{font-family:Georgia,serif;color:var(--navy);line-height:1.2;margin:0}
+.ui{font-family:system-ui,sans-serif}
+/* barra de controle */
+#ctl{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line);padding:10px 20px;display:flex;gap:22px;flex-wrap:wrap;align-items:center;font:600 13px system-ui}
+#ctl .grp{display:flex;gap:4px;align-items:center}
+#ctl .lbl{color:#667788;font-weight:500;margin-right:4px}
+#ctl button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:7px 13px;font:600 13px system-ui;cursor:pointer;color:var(--navy)}
+#ctl button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+#ctl a{color:var(--navy);text-decoration:none;padding:6px 8px;border-radius:6px}
+#ctl a:hover{background:var(--bg)}
+.nav{margin-left:auto;display:flex;gap:2px;flex-wrap:wrap}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 20px 80px}
+.cap{margin:46px 0 10px}
+.cap h2{font-size:24px}
+.cap p{margin:2px 0 0;color:#51606d;font:14px system-ui}
+.tag{display:inline-block;font:700 11px/1 system-ui;letter-spacing:.08em;text-transform:uppercase;background:var(--terra);color:#fff;padding:5px 9px;border-radius:99px}
+.tag.n{background:var(--navy)}.tag.g{background:#6b7a88}
+/* moldura de navegador */
+.browser{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 8px 28px rgba(13,55,86,.12)}
+.chrome{background:#e9eef3;padding:9px 14px;display:flex;gap:8px;align-items:center;font:12px ui-monospace,Menlo,monospace;color:#5b6875;border-bottom:1px solid var(--line)}
+.chrome i{width:10px;height:10px;border-radius:50%;background:#c3ccd5;display:inline-block}
+.chrome span{background:#fff;border-radius:99px;padding:3px 14px;margin-left:8px;flex:1;max-width:520px}
+/* site */
+.bar{display:flex;align-items:center;gap:18px;padding:14px 22px;border-bottom:1px solid var(--line);font:600 14px system-ui;flex-wrap:wrap}
+.logo{font:700 19px Georgia,serif;color:var(--navy);margin-right:auto}
+.bar .cta{background:var(--terra);color:#fff;padding:9px 15px;border-radius:99px}
+.bar .out{border:1.5px solid var(--navy);color:var(--navy);padding:7px 12px;border-radius:99px}
+.bar .cur{color:var(--terra)}
+.strip{background:#fff3d6;color:#6b4a00;text-align:center;padding:9px 14px;font:600 13px system-ui;border-bottom:1px solid #ecd9a8}
+.hero{background:var(--navy);color:#fff;padding:46px 38px;display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:center}
+@media(max-width:820px){.hero{grid-template-columns:1fr}}
+.hero .kick{display:inline-block;background:var(--terra);color:#fff;font:700 12px system-ui;letter-spacing:.07em;text-transform:uppercase;padding:6px 12px;border-radius:99px;margin-bottom:14px}
+.hero h3{color:#fff;font-size:34px;margin:0 0 6px}
+.hero .school{font:600 15px system-ui;opacity:.8;margin-bottom:10px;letter-spacing:.02em}
+.hero p{margin:0 0 20px;opacity:.93;max-width:560px}
+.btn{display:inline-block;font:700 14px system-ui;padding:12px 20px;border-radius:99px;background:var(--navy);color:#fff;margin:3px 6px 3px 0;text-decoration:none}
+.btn.t{background:var(--terra)}.btn.w{background:#fff;color:var(--navy)}.btn.o{background:transparent;border:2px solid #fff;color:#fff;padding:10px 18px}
+.btn.on{background:transparent;border:2px solid var(--navy);color:var(--navy);padding:10px 18px}
+.ph{background:repeating-linear-gradient(45deg,#e6ecf2,#e6ecf2 10px,#eef2f6 10px,#eef2f6 20px);border-radius:12px;color:#6b7a88;font:600 13px system-ui;display:flex;align-items:center;justify-content:center;text-align:center;padding:10px;min-height:90px}
+.hero .ph{min-height:230px;background:repeating-linear-gradient(45deg,#14486c,#14486c 10px,#0f3f60 10px,#0f3f60 20px);color:#a9c1d4}
+.nums{display:flex;gap:34px;justify-content:center;flex-wrap:wrap;padding:20px;background:var(--bg);border-bottom:1px solid var(--line)}
+.nums div{text-align:center;font:600 13px system-ui;color:#51606d}
+.nums b{display:block;font:700 26px Georgia,serif;color:var(--navy)}
+.sect{padding:34px 38px}
+.sect+.sect{border-top:1px solid var(--line)}
+.sect.alt{background:var(--bg)}
+.sect h3{font-size:25px;margin:0 0 4px}
+.sub{margin:0 0 6px;color:#51606d}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:20px}
+.card{border:1px solid var(--line);border-radius:18px;padding:22px;background:#fff;position:relative;display:flex;flex-direction:column}
+.card.feat{border:2px solid var(--terra);box-shadow:0 8px 22px rgba(204,53,28,.12)}
+.card .badge{position:absolute;top:-12px;left:18px;background:var(--terra);color:#fff;font:700 11px system-ui;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border-radius:99px}
+.card .step{font:700 11px system-ui;letter-spacing:.1em;text-transform:uppercase}
+.card h4{margin:6px 0 2px;font-size:21px}
+.card .who{font:italic 15px Georgia;color:#51606d;margin:0 0 10px}
+.card .price{font:700 24px system-ui;color:var(--navy)}
+.card .price small{font:500 13px system-ui;color:#51606d;display:block}
+.card ul{padding-left:18px;margin:10px 0 16px;font-size:15px;flex:1}
+.link{font:700 14px system-ui;color:var(--navy);text-decoration:underline}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:16px}
+.quote{border:1px solid var(--line);border-radius:14px;padding:18px;background:#fff;font-size:15px}
+.quote small{display:block;margin-top:8px;font:600 12px system-ui;color:#667788}
+.foot{background:var(--navy-d);color:#cfdbe6;padding:26px 38px;font:13px/1.8 system-ui}
+.foot b{color:#fff}
+table{width:100%;border-collapse:collapse;font:14px/1.45 system-ui;background:#fff;margin-top:14px}
+th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+th{background:var(--navy);color:#fff}
+td.y{color:var(--green);font-weight:700}td.n{color:#9a2a17;font-weight:700}
+.tl{position:relative;margin-top:18px;padding-left:34px}
+.tl:before{content:"";position:absolute;left:11px;top:10px;bottom:10px;width:3px;background:var(--line)}
+.tl .st{position:relative;margin-bottom:22px}
+.tl .st:before{content:attr(data-n);position:absolute;left:-34px;top:16px;width:26px;height:26px;border-radius:50%;background:var(--terra);color:#fff;font:700 13px/26px system-ui;text-align:center}
+.tl .bridge{font:13px system-ui;color:#51606d;margin:-8px 0 14px;padding-left:6px}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.chip{border:1.5px solid var(--navy);color:var(--navy);border-radius:99px;padding:10px 16px;font:600 14px system-ui;cursor:pointer;background:#fff}
+.chip.on{background:var(--navy);color:#fff}
+#reco{margin-top:12px;font:600 14px system-ui;color:var(--terra)}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-top:10px;background:#fff;font:15px/1.5 Georgia,serif}
+summary{font:700 15px system-ui;color:var(--navy);cursor:pointer}
+.blocks{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:14px}
+.blk{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;font:14px/1.45 system-ui}
+.blk b{display:block;color:var(--navy);font:700 15px Georgia,serif;margin-bottom:3px}
+.blk .n{display:inline-block;background:var(--terra);color:#fff;border-radius:50%;width:20px;height:20px;text-align:center;font:700 11px/20px system-ui;margin-right:6px}
+.note{background:#fff;border-left:4px solid var(--terra);padding:12px 16px;border-radius:6px;font:14px/1.5 system-ui;margin:12px 0}
+</style>
+</head>
+<body>
+
+<div id="ctl">
+  <div class="grp"><span class="lbl">Período:</span>
+    <button data-st="abertas" class="on">Matrículas abertas</button><button data-st="embreve">Em breve</button><button data-st="fechadas">Fechadas</button></div>
+  <div class="grp" id="focoGrp"><span class="lbl">Foco fora do período:</span>
+    <button data-foco="clube" class="on">Clube</button><button data-foco="grav">Curso gravado</button></div>
+  <div class="nav"><a href="#home">Home</a><a href="#trilha">Trilha</a><a href="#clube">Clube</a><a href="#grav">Curso gravado</a><a href="#prog">Programa</a></div>
+</div>
+
+<div class="wrap">
+  <span class="tag">Prévia · hipótese v2 · textos de exemplo, nomes e preços genéricos</span>
+  <div class="note"><b>Como usar:</b> troque o <b>Período</b> na barra de cima e veja a Home, o botão do menu, as faixas das páginas e os finais das páginas mudarem. É a regra "se estiver em matrícula, o banner é a matrícula; se não, o Clube ou o Curso gravado".</div>
+
+  <div class="cap" id="home"><h2>1 · Home: a escola, os 3 produtos e a prova social</h2><p>A Home só apresenta e prova. O detalhe da escada fica na Trilha.</p></div>
+  <div class="browser"><div class="chrome"><i></i><i></i><i></i><span>aaldeialiteraria.com.br/</span></div><div id="homeBody"></div></div>
+
+  <div class="cap" id="trilha"><h2>2 · Trilha: os 3 degraus em detalhe</h2><p>É aqui que a pessoa entende a escada e decide. Absorve o antigo "por onde começar".</p></div>
+  <div class="browser"><div class="chrome"><i></i><i></i><i></i><span>aaldeialiteraria.com.br/trilha/</span></div><div id="trilhaBody"></div></div>
+
+  <div class="cap" id="clube"><h2>3 · Página do Clube do Livro</h2><p>Mesma ordem de blocos nas três páginas de produto. Textos de exemplo marcados com [ ] são a definir.</p></div>
+  <div class="browser"><div class="chrome"><i></i><i></i><i></i><span>aaldeialiteraria.com.br/clube-do-livro/</span></div><div id="clubeBody"></div></div>
+
+  <div class="cap" id="grav"><h2>4 · Página do Curso Gravado</h2><p>Foco em "no seu ritmo" e em deixar claro o que não inclui.</p></div>
+  <div class="browser"><div class="chrome"><i></i><i></i><i></i><span>aaldeialiteraria.com.br/curso-gravado/</span></div><div id="gravBody"></div></div>
+
+  <div class="cap" id="prog"><h2>5 · Página do Programa da Aldeia</h2><p>Hoje é a home. Reage ao período: "Matricular" ou "Lista de espera".</p></div>
+  <div class="browser"><div class="chrome"><i></i><i></i><i></i><span>aaldeialiteraria.com.br/programa-aldeia/</span></div><div id="progBody"></div></div>
+</div>
+
+<script>
+let ST='abertas', FOCO='clube';
+const $=s=>document.querySelector(s);
+const PRODS={
+ clube:{c:'var(--gold)',step:'Leia e participe',nome:'[Clube do Livro]',who:'"Quero ler, conversar e conhecer gente que escreve."',price:'R$ 69,90',sub:'por mês · cancele quando quiser',itens:['Livro do mês, lido com olhar de escritor','Encontros e comunidade'],btn:'Conhecer o Clube',href:'/clube-do-livro/'},
+ grav:{c:'var(--blue)',step:'Aprenda no seu ritmo',nome:'[Curso Gravado]',who:'"Quero aprender a escrever, sem horário fixo."',price:'R$ 100',sub:'por mês · cancele quando quiser',itens:['Aulas gravadas, assista quando puder','Sem aula ao vivo nem feedback individual'],btn:'Conhecer o curso gravado',href:'/curso-gravado/'},
+ prog:{c:'var(--terra)',step:'Seja acompanhado até o livro',nome:'[Programa da Aldeia]',who:'"Quero terminar meu livro com professores e turma."',price:'R$ 200',sub:'por mês · contrato de ~18 meses',itens:['Aula ao vivo e feedback individual','Comunidade de turma','Certificado emitido pela Anhanguera'],btn:'Conhecer o Programa',href:'/programa-aldeia/'}
+};
+const fNome=()=>FOCO==='clube'?'Clube do Livro':'Curso Gravado';
+const menuCta=()=>ST==='abertas'?'Matricular-me':ST==='embreve'?'Lista de espera':'Entrar no '+fNome();
+function header(cur){
+  const it=[['Trilha','trilha'],['Clube do Livro','clube'],['Curso Gravado','grav'],['Programa','prog'],['Blog','blog'],['Sobre','sobre']];
+  return `<div class="bar"><div class="logo">Aldeia Literária</div>${it.map(i=>`<span class="${i[1]===cur?'cur':''}">${i[0]}</span>`).join('')}<span class="out">Entrar</span><span class="cta">${menuCta()}</span></div>`;
+}
+function strip(page){
+  if(page==='prog')return '';
+  if(ST==='abertas')return `<div class="strip">Matrículas abertas para o Programa da Aldeia · Ver o Programa →</div>`;
+  if(ST==='embreve')return `<div class="strip">A próxima turma do Programa abre em [data] · Entrar na lista de espera →</div>`;
+  return '';
+}
+function card(k){
+  const p=PRODS[k];
+  let feat=false,badge='';
+  if(ST==='abertas'&&k==='prog'){feat=true;badge='Matrículas abertas'}
+  if(ST==='embreve'&&k==='prog'){feat=true;badge='Em breve · lista de espera'}
+  if(ST==='fechadas'&&k===FOCO){feat=true;badge='Disponível agora'}
+  if(ST==='embreve'&&k===FOCO){badge='Disponível agora'}
+  let btn=p.btn;
+  if(k==='prog'){btn=ST==='abertas'?'Ver o Programa e matricular':'Conhecer o Programa'}
+  return `<div class="card ${feat?'feat':''}">${badge?`<span class="badge">${badge}</span>`:''}<div class="step" style="color:${p.c}">${p.step}</div><h4>${p.nome}</h4><div class="who">${p.who}</div><div class="price">${p.price}<small>${p.sub}${k==='prog'&&ST!=='abertas'?' · próxima turma [mês/ano]':''}</small></div><ul>${p.itens.map(i=>`<li>${i}</li>`).join('')}</ul><span class="btn ${feat?'t':'on'}" style="align-self:flex-start">${btn}</span></div>`;
+}
+function banner(){
+  let kick,title,sub,b1,b2;
+  if(ST==='abertas'){kick='Matrículas abertas · Turma [mês/ano]';title='Matrículas abertas para o Programa da Aldeia';sub='Aulas ao vivo toda semana, feedback individual no seu texto e certificado emitido pela Anhanguera. Vagas limitadas por turma.';b1='Garantir minha vaga';b2='Ainda não é o momento? Veja o Clube e o Curso gravado ↓'}
+  else if(ST==='embreve'){kick='Matrículas abrem em [data]';title='A próxima turma do Programa abre em [data]';sub='Entre na lista de espera e seja avisada primeiro. Enquanto isso, você já pode começar pelo '+fNome()+'.';b1='Entrar na lista de espera';b2='Começar pelo '+fNome()+' ↓'}
+  else if(FOCO==='clube'){kick='Disponível agora';title='Comece pelo Clube do Livro';sub='Leia com olhar de escritor, converse com quem também escreve e cancele quando quiser. R$ 69,90 por mês.';b1='Entrar no Clube';b2='Avise-me da próxima turma do Programa'}
+  else{kick='Disponível agora';title='Comece a escrever no seu ritmo';sub='Aulas gravadas para assistir quando puder e cancelar quando quiser. R$ 100 por mês.';b1='Assinar o Curso gravado';b2='Avise-me da próxima turma do Programa'}
+  return `<div class="hero"><div><span class="kick">${kick}</span><div class="school">Aldeia Literária · escola para escritores iniciantes</div><h3>${title}</h3><p>${sub}</p><span class="btn t">${b1}</span><span class="btn o">${b2}</span></div><div class="ph">foto / ilustração do banner</div></div>`;
+}
+function footer(){return `<div class="foot"><b>Aldeia Literária</b><br>Clube do Livro · Curso Gravado · Programa · Trilha · Professores · Sobre · Imprensa · Blog · Entrar · Ajuda (cancelamento, privacidade, termos) · Instagram · TikTok<br>Razão social e CNPJ</div>`}
+
+function renderHome(){
+  $('#homeBody').innerHTML=header('')+strip('home')+banner()+
+  `<div class="nums"><div><b>+400</b>escritores já estudaram aqui</div><div><b>[n]</b>livros escritos na Aldeia</div><div><b>mestres e doutores</b>no corpo docente</div><div><b>[n]</b>membros no Clube</div></div>`+
+  `<div class="sect" id="produtos"><h3>Escolha por onde começar</h3><p class="sub">Três caminhos, do primeiro passo ao livro. Você pode entrar em qualquer um.</p><div class="cards">${card('clube')}${card('grav')}${card('prog')}</div><p style="margin:18px 0 0"><span class="link">Ver a trilha completa e comparar os três →</span></p></div>`+
+  `<div class="sect alt"><h3>Quem já passou pela Aldeia</h3><p class="sub">Prova social: depoimentos por produto, livros e imprensa.</p><div class="cols"><div class="quote">"[depoimento de aluna do Programa]"<small>Nome · Programa</small></div><div class="quote">"[depoimento de membro do Clube]"<small>Nome · Clube</small></div><div class="quote">"[depoimento do curso gravado]"<small>Nome · Curso gravado</small></div></div><h4 style="margin:26px 0 0;font-size:18px">Livros escritos aqui</h4><div class="cols"><div class="ph">capa</div><div class="ph">capa</div><div class="ph">capa</div><div class="ph">capa</div></div><h4 style="margin:26px 0 0;font-size:18px">A Aldeia na imprensa</h4><div class="cols"><div class="ph" style="min-height:50px">logo</div><div class="ph" style="min-height:50px">logo</div><div class="ph" style="min-height:50px">logo</div><div class="ph" style="min-height:50px">logo</div></div></div>`+
+  `<div class="sect"><h3>Quem conduz</h3><div class="cols"><div class="ph">Camila Veloso · fundadora</div><div class="ph">Laura Marques</div><div class="ph">Lucas Oliveira</div><div class="ph">Lavínia Neres · Ana Ribeiro</div></div></div>`+
+  `<div class="sect alt"><h3>Do blog</h3><div class="cols"><div class="ph">Ler · leva ao Clube</div><div class="ph">Escrever · leva ao Curso gravado</div><div class="ph">Publicar · leva ao Programa</div></div></div>`+
+  `<div class="sect" style="text-align:center"><h3>Seja a primeira a saber</h3><p class="sub">Novidades, abertura de turmas e o livro do mês.</p><span class="btn">Entrar na lista de e-mails</span></div>`+footer();
+}
+
+function renderTrilha(){
+  const fin=ST==='abertas'?`<span class="btn t">Matricular no Programa</span><span class="btn w">Começar pelo ${fNome()}</span>`:`<span class="btn t">Começar pelo ${fNome()}</span><span class="btn w">Entrar na lista de espera do Programa</span>`;
+  const stage=(n,k,extra)=>{const p=PRODS[k];return `<div class="st" data-n="${n}"><div class="card ${k==='prog'?'feat':''}"><div class="step" style="color:${p.c}">${p.step}</div><h4>${p.nome}</h4><div class="who">${p.who}</div><div class="price">${p.price}<small>${p.sub}</small></div>${extra}</div></div>`};
+  $('#trilhaBody').innerHTML=header('trilha')+strip('trilha')+
+  `<div class="hero"><div><span class="kick">A trilha da Aldeia</span><h3>Do primeiro livro lido ao livro publicado</h3><p>Três degraus. Você pode começar em qualquer um e subir quando fizer sentido para você.</p></div><div class="ph">ilustração da trilha</div></div>`+
+  `<div class="sect"><h3>Qual é o seu momento?</h3><p class="sub">Escolha a frase que mais combina com você.</p><div class="chips" id="chips"><span class="chip" data-r="clube">Quero ler e conhecer gente que escreve</span><span class="chip" data-r="grav">Quero aprender sem horário fixo</span><span class="chip" data-r="prog">Quero terminar meu livro com acompanhamento</span></div><div id="reco">Clique em uma frase para ver a recomendação.</div></div>`+
+  `<div class="sect alt"><h3>Os três degraus</h3><div class="tl">`+
+  stage(1,'clube',`<ul><li><b>Para quem:</b> quem quer ler com mais atenção e ter companhia</li><li><b>Inclui:</b> livro do mês, encontros, comunidade [a definir]</li><li><b>Não inclui:</b> aulas de escrita, feedback no seu texto</li></ul><span class="btn on" style="align-self:flex-start">Conhecer o Clube</span>`)+
+  `<div class="bridge">↓ Ponte: depois de alguns meses, convite "agora escreva o seu"</div>`+
+  stage(2,'grav',`<ul><li><b>Para quem:</b> quem quer aprender técnica no seu horário</li><li><b>Inclui:</b> aulas gravadas [número e duração a definir]</li><li><b>Não inclui:</b> aula ao vivo, feedback individual, certificado</li></ul><span class="btn on" style="align-self:flex-start">Conhecer o curso gravado</span>`)+
+  `<div class="bridge">↓ Ponte: depois de algumas aulas, convite com abatimento na matrícula</div>`+
+  stage(3,'prog',`<ul><li><b>Para quem:</b> quem quer terminar o livro com professores e turma</li><li><b>Inclui:</b> aula ao vivo, feedback individual, comunidade de turma, certificado Anhanguera</li><li><b>Compromisso:</b> contrato de ~18 meses; abre por turma</li></ul><span class="btn ${ST==='abertas'?'t':'on'}" style="align-self:flex-start">${ST==='abertas'?'Matricular-me':'Entrar na lista de espera'}</span>`)+
+  `</div></div>`+
+  `<div class="sect"><h3>Compare lado a lado</h3><table><tr><th></th><th>Clube</th><th>Curso Gravado</th><th>Programa</th></tr><tr><td>Preço</td><td>R$ 69,90/mês</td><td>R$ 100/mês</td><td>R$ 200/mês</td></tr><tr><td>Compromisso</td><td class="y">Cancele quando quiser</td><td class="y">Cancele quando quiser</td><td>Contrato com prazo, por turma</td></tr><tr><td>Aula ao vivo</td><td class="n">Não</td><td class="n">Não</td><td class="y">Sim</td></tr><tr><td>Feedback individual</td><td class="n">Não</td><td class="n">Não</td><td class="y">Sim</td></tr><tr><td>Comunidade</td><td class="y">Sim</td><td>[a definir]</td><td class="y">Sim (turma)</td></tr><tr><td>Certificado Anhanguera</td><td class="n">Não</td><td class="n">Não</td><td class="y">Sim</td></tr><tr><td>Quando entrar</td><td>Agora</td><td>Agora</td><td>${ST==='abertas'?'Matrículas abertas agora':'Quando a turma abrir'}</td></tr></table></div>`+
+  `<div class="sect alt"><h3>Perguntas frequentes</h3><details><summary>Preciso começar pelo Clube?</summary>Não. Você pode entrar direto no degrau que combina com você.</details><details><summary>Posso mudar de um para o outro?</summary>Sim. Quem já é assinante recebe condições para subir de degrau [a definir].</details><details><summary>Como cancelo o Clube ou o Curso gravado?</summary>Sozinha, na área do aluno, quando quiser.</details><details><summary>E o Programa, como funciona o contrato?</summary>O contrato é de cerca de 18 meses porque há turma e acompanhamento; as regras ficam na página de ajuda.</details><details><summary>Quando abre a próxima turma?</summary>${ST==='abertas'?'As matrículas estão abertas agora.':'[data]. Entre na lista de espera para ser avisada primeiro.'}</details></div>`+
+  `<div class="sect" style="background:var(--navy);text-align:center"><h3 style="color:#fff">Pronta para começar?</h3><div style="margin-top:12px">${fin}</div></div>`+footer();
+  document.querySelectorAll('#chips .chip').forEach(c=>c.onclick=()=>{
+    document.querySelectorAll('#chips .chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');
+    const r=c.dataset.r;const m={clube:'Recomendamos começar pelo Clube do Livro.',grav:'Recomendamos o Curso Gravado.',prog:ST==='abertas'?'Recomendamos o Programa da Aldeia. As matrículas estão abertas.':'Recomendamos o Programa da Aldeia. Entre na lista de espera e, enquanto isso, comece pelo '+fNome()+'.'};
+    $('#reco').textContent=m[r];});
+}
+
+function blocks(list){return `<div class="blocks">${list.map((b,i)=>`<div class="blk"><b><span class="n">${i+1}</span>${b[0]}</b>${b[1]}</div>`).join('')}</div>`}
+function landing(cur,heroKick,title,sub,btn,btn2,list,tail){
+  return header(cur)+strip(cur)+
+  `<div class="hero"><div><span class="kick">${heroKick}</span><div class="school">da Aldeia Literária</div><h3>${title}</h3><p>${sub}</p><span class="btn t">${btn}</span>${btn2?`<span class="btn o">${btn2}</span>`:''}</div><div class="ph">foto / vídeo de apresentação</div></div>`+
+  `<div class="sect"><h3>O que você encontra nesta página</h3>${blocks(list)}</div>`+tail+footer();
+}
+function renderClube(){
+  $('#clubeBody').innerHTML=landing('clube','Disponível agora','[Clube do Livro]','Leia com olhar de escritor e converse com quem também escreve. R$ 69,90 por mês, cancele quando quiser.','Entrar no Clube','Ver o livro do mês',[
+   ['Promessa, preço e botão','R$ 69,90/mês · cancele quando quiser'],
+   ['Para quem é (e para quem não é)','Para quem gosta de ler e quer companhia. Não é um curso de escrita.'],
+   ['O que está incluído','Livro do mês, encontros, comunidade [a definir]'],
+   ['Como funciona no primeiro mês','Escolha do livro, calendário dos encontros, como participar'],
+   ['Quem conduz','Camila Veloso e convidados [a definir]'],
+   ['Depoimentos de membros','[citações do Clube]'],
+   ['Compare com os outros degraus','Tabela curta + link para a Trilha'],
+   ['Preço, cancelamento e perguntas','Como cancelar sozinha na área do aluno'],
+   ['Próximo degrau (ponte)','"Quer escrever o seu? Conheça o Curso Gravado"']
+  ],`<div class="sect alt"><h3>Livro do mês</h3><div class="cols"><div class="ph">capa do livro do mês</div><div class="ph">próximos encontros</div></div><p class="sub" style="margin-top:12px">Vitrine pública em /clube-do-livro/livro-do-mes/</p></div>`);
+}
+function renderGrav(){
+  $('#gravBody').innerHTML=landing('grav','Disponível agora','[Curso Gravado]','Aprenda técnicas de escrita criativa no seu ritmo. R$ 100 por mês, cancele quando quiser.','Assinar o Curso gravado','Ver a grade de aulas',[
+   ['Promessa, preço e botão','R$ 100/mês · cancele quando quiser'],
+   ['Para quem é (e para quem não é)','Para quem quer testar. Não tem feedback individual nem aula ao vivo.'],
+   ['O que está incluído','[número] aulas gravadas da Camila Veloso [a definir]'],
+   ['Como funciona','Acesso pela área do aluno, no seu ritmo'],
+   ['Quem conduz','Camila Veloso'],
+   ['Depoimentos','[citações]'],
+   ['Compare com os outros degraus','Tabela curta + link para a Trilha'],
+   ['Preço, cancelamento e perguntas','Como cancelar sozinha na área do aluno'],
+   ['Próximo degrau (ponte)','"Quer feedback e turma? Conheça o Programa"']
+  ],`<div class="sect alt"><h3>Grade de aulas</h3><div class="cols"><div class="ph">aula 1</div><div class="ph">aula 2</div><div class="ph">aula 3</div><div class="ph">…</div></div><p class="sub" style="margin-top:12px">Detalhe em /curso-gravado/aulas/</p></div>`);
+}
+function renderProg(){
+  const k=ST==='abertas'?'Matrículas abertas · Turma [mês/ano]':ST==='embreve'?'Matrículas abrem em [data]':'Próxima turma: [mês/ano]';
+  const b=ST==='abertas'?'Matricular-me':'Entrar na lista de espera';
+  const note=ST==='abertas'?'Vagas limitadas por turma.':'Entre na lista de espera e seja avisada primeiro.';
+  $('#progBody').innerHTML=landing('prog',k,'[Programa da Aldeia]','Aulas ao vivo toda semana, feedback individual no seu texto, comunidade de turma e certificado emitido pela Anhanguera. '+note,b,'Comparar com os outros degraus',[
+   ['Promessa, preço e botão','R$ 200/mês · contrato de ~18 meses · botão muda com o período'],
+   ['Para quem é','Quem quer terminar o livro com acompanhamento'],
+   ['O que está incluído','Aula ao vivo, feedback individual, sprints, comunidade, certificado'],
+   ['Como funciona','Módulos de 12 aulas, atividades com feedback (hoje a Jornada)'],
+   ['Quem conduz','Professores mestres e doutores · página de cada um'],
+   ['Depoimentos de alunos e livros','Livros escritos aqui'],
+   ['Compare com os outros degraus','Tabela curta + link para a Trilha'],
+   ['Preço, contrato e perguntas','Total, matrícula, regras de cancelamento, FAQ atual'],
+   ['Próximo passo',ST==='abertas'?'Matrícula e contrato':'Lista de espera + convite ao '+fNome()]
+  ],`<div class="sect alt"><h3>Sub-páginas</h3><div class="cols"><div class="ph">/programa-aldeia/jornada/</div><div class="ph">/programa-aldeia/certificado/</div></div></div>`);
+}
+function renderAll(){renderHome();renderTrilha();renderClube();renderGrav();renderProg();$('#focoGrp').style.opacity=ST==='abertas'?.45:1}
+document.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{ST=b.dataset.st;document.querySelectorAll('[data-st]').forEach(x=>x.classList.toggle('on',x===b));renderAll()});
+document.querySelectorAll('[data-foco]').forEach(b=>b.onclick=()=>{FOCO=b.dataset.foco;document.querySelectorAll('[data-foco]').forEach(x=>x.classList.toggle('on',x===b));renderAll()});
+const q=new URLSearchParams(location.search);if(q.get('st')){ST=q.get('st');document.querySelectorAll('[data-st]').forEach(x=>x.classList.toggle('on',x.dataset.st===ST))}
+if(q.get('foco')){FOCO=q.get('foco');document.querySelectorAll('[data-foco]').forEach(x=>x.classList.toggle('on',x.dataset.foco===FOCO))}
+renderAll();
+</script>
+</body>
+</html>

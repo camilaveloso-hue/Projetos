@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Fluxograma do site da Aldeia Literária (hipótese v2)</title>
+<style>
+:root{--navy:#0D3756;--terra:#CC351C;--gold:#b7791f;--blue:#2b7aa8;--green:#0a7a3c;--ink:#26303B;--line:#c9d3dc}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{display:flex;flex-direction:column;background:#eef1f5;font:14px system-ui,sans-serif;color:var(--ink)}
+header{padding:10px 18px;background:#fff;border-bottom:1px solid var(--line);display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+header h1{font:700 17px Georgia,serif;color:var(--navy);margin:0}
+header .hint{color:#667788;font-size:13px}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;margin-left:auto;align-items:center}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:4px;border:1.5px solid #888}
+.legend .ln{display:inline-block;width:26px;height:0;border-top:3px solid;vertical-align:middle;margin-right:4px}
+#stage{flex:1;position:relative;min-height:0;background-color:#f6f8fb;background-image:radial-gradient(#cfd8e1 1.2px,transparent 1.2px);background-size:24px 24px;overflow:hidden;cursor:grab}
+#stage.drag{cursor:grabbing}
+svg{width:100%;height:100%;display:block;user-select:none}
+.tools{position:absolute;right:14px;top:14px;display:flex;flex-direction:column;gap:6px}
+.tools button{width:36px;height:36px;border-radius:8px;border:1px solid var(--line);background:#fff;font:700 17px system-ui;cursor:pointer}
+.tools button.fit{font-size:11px}
+#info{background:#fff;border-top:1px solid var(--line);padding:10px 18px;min-height:64px;display:flex;gap:26px;flex-wrap:wrap;font-size:13px}
+#info b{color:var(--navy)}
+#info .u{font-family:ui-monospace,Menlo,monospace;color:var(--terra)}
+.n text{pointer-events:none}
+.n{cursor:pointer}
+</style>
+</head>
+<body>
+<header>
+  <h1>Fluxo do site · Aldeia Literária (hipótese v2)</h1>
+  <span class="hint">Clique num bloco para destacar de onde chega e para onde leva · arraste para mover o quadro · role para dar zoom</span>
+  <div class="legend">
+    <span><i style="background:#eef1f5;border-style:dashed"></i>Entrada</span>
+    <span><i style="background:var(--navy)"></i>Home</span>
+    <span><i style="background:#fff;border-top:5px solid var(--blue)"></i>Produto</span>
+    <span><i style="background:#fff"></i>Apoio</span>
+    <span><i style="background:#dff3e7;border-color:var(--green)"></i>Conversão</span>
+    <span><i style="background:#e8e4f6;border-color:#5b4bb0"></i>Pós-compra</span>
+    <span><span class="ln" style="border-color:var(--terra)"></span>CTA principal</span>
+    <span><span class="ln" style="border-color:var(--navy)"></span>Navegação</span>
+    <span><span class="ln" style="border-color:#9aa7b4"></span>Link secundário</span>
+    <span><span class="ln" style="border-color:var(--terra);border-top-style:dashed"></span>Ponte (próximo degrau)</span>
+  </div>
+</header>
+<div id="stage">
+  <svg id="svg" viewBox="0 -130 2020 930" xmlns="http://www.w3.org/2000/svg"></svg>
+  <div class="tools"><button id="zi" title="Aproximar">+</button><button id="zo" title="Afastar">−</button><button id="zf" class="fit" title="Ajustar">Ajustar</button></div>
+</div>
+<div id="info"><span>Clique em um bloco para ver o endereço, o que ele faz e de onde a pessoa vem.</span></div>
+
+<script>
+const NS="http://www.w3.org/2000/svg";
+const C={navy:'#0D3756',terra:'#CC351C',gold:'#b7791f',blue:'#2b7aa8',green:'#0a7a3c',gray:'#9aa7b4',violet:'#5b4bb0'};
+
+/* ---------- BLOCOS ---------- */
+const N=[
+// entradas
+{id:'e1',t:'entry',x:30,y:70,w:170,h:58,title:'Instagram / TikTok',lines:['link da bio'],desc:'Redes sociais. O link da bio leva à Home, que muda o banner conforme o período.'},
+{id:'e2',t:'entry',x:30,y:160,w:170,h:58,title:'Google (busca)',lines:['"curso de escrita criativa"'],desc:'Busca orgânica. Pode cair direto em uma landing de produto ou em um post do blog, sem passar pela Home.'},
+{id:'e3',t:'entry',x:30,y:250,w:170,h:58,title:'Indicação de amigo',lines:['boca a boca'],desc:'Quem é indicado costuma chegar pela Home ou por um link direto de produto.'},
+{id:'e4',t:'entry',x:30,y:340,w:170,h:58,title:'E-mail / newsletter',lines:['lista de interessados'],desc:'E-mails da lista levam à Home ou direto à página do produto do assunto.'},
+{id:'e5',t:'entry',x:30,y:430,w:170,h:58,title:'Imprensa e parcerias',lines:['matérias, entrevistas'],desc:'Quem chega por matéria ou parceria entra pela Home.'},
+// home + decisão
+{id:'home',t:'hub',x:280,y:210,w:250,h:170,title:'HOME',url:'/',lines:['A escola em uma página','1 · Banner (muda com o período)','2 · Os 3 produtos (cartões)','3 · Prova social, professores, blog'],desc:'Apresenta os 3 produtos e funciona como prova social, com professores e posts recentes do blog. O banner do topo e o botão do menu mudam conforme o período de matrículas.'},
+{id:'dec',t:'dec',x:280,y:10,w:250,h:150,title:'Período de matrículas?',lines:[],desc:'Regra que decide o que a Home destaca: Abertas = Programa. Em breve = lista de espera do Programa. Fechadas = Clube (ou Curso gravado, conforme o objetivo do mês).'},
+{id:'trilha',t:'hub2',x:280,y:440,w:250,h:92,title:'A TRILHA',url:'/trilha/',lines:['Os 3 degraus em detalhe','Qual escolher · comparador · FAQ'],desc:'Página que explica a escada completa: para quem é cada produto, o que inclui, preço, compromisso e como passar de um para o outro. Aqui mora o "qual escolher?".'},
+{id:'blog',t:'support',x:280,y:610,w:250,h:76,title:'BLOG',url:'/blog/',lines:['Ler · Escrever · Publicar'],desc:'Chega do Google e do menu. Três categorias, cada uma aponta para um produto: Ler leva ao Clube, Escrever ao Curso gravado, Publicar ao Programa. A Home mostra os posts mais recentes.'},
+// produtos
+{id:'clube',t:'prod',c:C.gold,x:880,y:20,w:240,h:96,title:'CLUBE DO LIVRO',url:'/clube-do-livro/',lines:['R$ 69,90/mês · cancele quando quiser','Livro do mês · encontros · comunidade'],desc:'Porta de entrada. Assinatura contínua, sempre aberta.'},
+{id:'grav',t:'prod',c:C.blue,x:880,y:175,w:240,h:96,title:'CURSO GRAVADO',url:'/curso-gravado/',lines:['R$ 100/mês · cancele quando quiser','Aulas gravadas · no seu ritmo'],desc:'Assinatura contínua, sempre aberta. Sem aula ao vivo nem feedback individual.'},
+{id:'prog',t:'prod',c:C.terra,x:880,y:325,w:240,h:96,title:'PROGRAMA DA ALDEIA',url:'/programa-aldeia/',lines:['R$ 200/mês · contrato ~18 meses','Ao vivo · feedback · certificado'],desc:'Produto principal, por turma. Quando há turma aberta o botão é "Matricular"; fora do período vira "Lista de espera".'},
+// subpáginas
+{id:'livro',t:'support',x:1200,y:5,w:215,h:62,title:'Livro do mês',url:'/clube-do-livro/livro-do-mes/',lines:[],desc:'Vitrine pública do livro do mês. Atrai busca e leva ao botão de assinar.'},
+{id:'aulas',t:'support',x:1200,y:130,w:215,h:62,title:'Grade de aulas',url:'/curso-gravado/aulas/',lines:[],desc:'Lista do que se aprende no curso gravado.'},
+{id:'jorn',t:'support',x:1200,y:235,w:215,h:62,title:'Jornada e módulos',url:'/programa-aldeia/jornada/',lines:[],desc:'Os módulos e as aulas do Programa.'},
+{id:'cert',t:'support',x:1200,y:305,w:215,h:62,title:'Certificado',url:'/programa-aldeia/certificado/',lines:[],desc:'Extensão universitária com certificado emitido pela Anhanguera (só o Programa).'},
+// conversão
+{id:'cc',t:'conv',x:1500,y:33,w:215,h:70,title:'Assinar o Clube',lines:['checkout externo'],desc:'Pagamento recorrente. Depois vai para a área do aluno.'},
+{id:'cg',t:'conv',x:1500,y:188,w:215,h:70,title:'Assinar o Curso gravado',lines:['checkout externo'],desc:'Pagamento recorrente. Depois vai para a área do aluno.'},
+{id:'mat',t:'conv',x:1500,y:370,w:215,h:70,title:'Matrícula do Programa',lines:['turma aberta · contrato'],desc:'Só existe quando há turma aberta: matrícula, contrato e pagamento.'},
+{id:'lista',t:'conv',x:1500,y:470,w:215,h:70,title:'Lista de espera',lines:['sem turma aberta (formulário)'],desc:'Quando não há turma aberta: a pessoa deixa nome e contato e entra na lista para avisar da próxima turma.'},
+// pós-compra
+{id:'entrar',t:'post',x:1790,y:185,w:200,h:90,title:'ÁREA DO ALUNO',url:'/entrar/',lines:['login · aulas · comunidade','cancelar assinatura'],desc:'Onde o assinante assiste, participa e cancela sozinho. Também recebe os convites para o próximo degrau.'},
+{id:'ajuda',t:'support',x:1790,y:385,w:200,h:76,title:'AJUDA',url:'/ajuda/',lines:['cancelamento por produto','privacidade · termos'],desc:'Clube e Curso gravado: cancelamento quando quiser. Programa: regras do contrato.'},
+// institucionais
+{id:'prof',t:'support',x:880,y:600,w:240,h:76,title:'PROFESSORES',url:'/professores/',lines:['lista + 1 página por professor'],desc:'Reforça a confiança antes da matrícula. Cada página leva de volta ao Programa.'},
+{id:'sobre',t:'support',x:1200,y:600,w:215,h:76,title:'SOBRE',url:'/sobre/',lines:['história da escola'],desc:'História da Aldeia e da fundadora.'},
+{id:'imp',t:'support',x:1500,y:600,w:215,h:76,title:'IMPRENSA',url:'/imprensa/',lines:['Aldeia na mídia'],desc:'Prova social: matérias e entrevistas.'},
+// adesivos
+{id:'s1',t:'sticky',x:620,y:-115,w:250,h:84,title:'Uma única configuração troca o banner da Home, o botão do topo e a faixa das páginas de produto.'},
+{id:'s2',t:'sticky',x:890,y:-115,w:250,h:84,title:'Fora do período, o Clube vira o banner. O objetivo do mês (Clube ou Curso gravado) é escolha sua.'},
+{id:'s3',t:'sticky',x:1200,y:495,w:215,h:92,title:'Quem busca no Google pode cair direto em qualquer landing. Por isso cada landing tem o mesmo botão final.'},
+{id:'s4',t:'sticky',x:30,y:560,w:220,h:104,title:'Toda página de produto tem o link "Comparar com os outros" que leva à Trilha. Todas as páginas têm o mesmo menu.'},
+{id:'s5',t:'sticky',x:1790,y:500,w:200,h:92,title:'Quem assina cancela sozinho na área do aluno: menos suporte e mais confiança.'}
+];
+const byId=Object.fromEntries(N.map(n=>[n.id,n]));
+
+/* ---------- LIGAÇÕES ---------- */
+// s: cta | nav | soft | bridge | entry
+const E=[
+['e1','home','entry','link da bio',{sides:['r','l']}],['e2','home','entry',null,{sides:['r','l']}],['e3','home','entry',null,{sides:['r','l']}],['e4','home','entry',null,{sides:['r','l']}],['e5','home','entry',null,{sides:['r','l']}],
+['home','dec','nav','banner'],
+['dec','prog','cta','Abertas / Em breve',{label:'Abertas: "Matricular" · Em breve: "Lista de espera"'}],
+['dec','clube','cta','Fechadas',{label:'Fechadas: banner = Clube'}],
+['dec','grav','bridge','ou',{label:'ou Curso gravado'}],
+['home','clube','soft',null,{sides:['r','l']}],['home','grav','soft',null,{sides:['r','l']}],['home','prog','soft',null,{sides:['r','l']}],
+['home','trilha','nav','ver a trilha completa',{sides:['b','t']}],
+['trilha','clube','nav',null,{sides:['r','l']}],['trilha','grav','nav',null,{sides:['r','l']}],['trilha','prog','nav',null,{sides:['r','l']}],
+['blog','clube','soft','Ler',{sides:['r','l']}],['blog','grav','soft','Escrever',{sides:['r','l']}],['blog','prog','soft','Publicar',{sides:['r','l']}],
+['clube','grav','bridge','ponte: "escreva o seu"',{sides:['b','t']}],
+['grav','prog','bridge','ponte: abatimento na matrícula',{sides:['b','t']}],
+['clube','livro','soft',null,{sides:['r','l']}],['grav','aulas','soft',null,{sides:['r','l']}],['prog','jorn','soft',null,{sides:['r','l']}],['prog','cert','soft',null,{sides:['r','l']}],
+['clube','cc','cta','assinar'],['grav','cg','cta','assinar'],
+['prog','mat','cta','turma aberta'],['prog','lista','soft','sem turma'],
+['cc','entrar','nav',null,{sides:['r','l']}],['cg','entrar','nav',null,{sides:['r','l']}],['mat','entrar','nav',null,{sides:['r','l']}],
+['entrar','ajuda','soft','cancelar'],
+['prof','prog','soft',null,{sides:['t','b']}],
+['sobre','prof','soft'],['sobre','imp','soft']
+];
+
+const svg=document.getElementById('svg');
+const gE=el('g'),gN=el('g'),gL=el('g');
+svg.append(gE,gN,gL);
+function el(n,a={},p){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(p)p.append(e);return e}
+
+/* marcadores */
+const defs=el('defs',{},svg);
+const mcol={cta:C.terra,nav:C.navy,soft:C.gray,bridge:C.terra,entry:C.gray};
+for(const k in mcol){const m=el('marker',{id:'m-'+k,viewBox:'0 0 10 10',refX:9,refY:5,markerWidth:9,markerHeight:9,orient:'auto',markerUnits:'userSpaceOnUse'},defs);el('path',{d:'M0,0 L10,5 L0,10 z',fill:mcol[k]},m)}
+const sh=el('filter',{id:'sh',x:'-10%',y:'-10%',width:'125%',height:'130%'},defs);el('feDropShadow',{dx:0,dy:2,stdDeviation:2.5,'flood-color':'#0D3756','flood-opacity':.18},sh);
+
+/* título do quadro */
+const ttl=el('text',{x:30,y:-96,'font-family':'Georgia,serif','font-size':26,'font-weight':700,fill:C.navy},gN);ttl.textContent='Como a pessoa navega pelo site';
+const tt2=el('text',{x:30,y:-70,'font-family':'system-ui','font-size':14,fill:'#667788'},gN);tt2.textContent='Da esquerda para a direita: de onde vem → home → produtos → compra → área do aluno';
+
+/* ---------- desenhar blocos ---------- */
+function wrapText(s,max){const w=s.split(' ');const out=[];let cur='';for(const x of w){if((cur+' '+x).trim().length>max){out.push(cur);cur=x}else cur=(cur+' '+x).trim()}if(cur)out.push(cur);return out}
+const nodeEl={};
+N.forEach(n=>{
+  const g=el('g',{class:'n','data-id':n.id,transform:`translate(${n.x},${n.y})`},gN);nodeEl[n.id]=g;
+  const w=n.w,h=n.h;
+  if(n.t==='sticky'){
+    el('rect',{width:w,height:h,rx:4,fill:'#ffe680',stroke:'#e5c84a',filter:'url(#sh)'},g);
+    wrapText(n.title,Math.floor(w/7.3)).forEach((l,i)=>{const t=el('text',{x:12,y:22+i*16,'font-family':'system-ui','font-size':12.5,fill:'#5a4a00'},g);t.textContent=l});
+    g.style.cursor='default';return;
+  }
+  if(n.t==='dec'){
+    el('polygon',{points:`${w/2},0 ${w},${h/2} ${w/2},${h} 0,${h/2}`,fill:'#fff7e0',stroke:C.gold,'stroke-width':2.5,filter:'url(#sh)'},g);
+    const t=el('text',{x:w/2,y:h/2-12,'text-anchor':'middle','font-family':'Georgia,serif','font-size':14,'font-weight':700,fill:C.navy},g);
+    wrapText(n.title,18).forEach((l,i)=>{const s=el('tspan',{x:w/2,dy:i?16:0},t);s.textContent=l});
+    n.lines.forEach((l,i)=>{const s=el('text',{x:w/2,y:h/2+22+i*14,'text-anchor':'middle','font-family':'system-ui','font-size':10.5,fill:'#7a5a10'},g);s.textContent=l});
+    return;
+  }
+  const hub=n.t==='hub',hub2=n.t==='hub2';
+  const fill=hub?C.navy:n.t==='conv'?'#dff3e7':n.t==='post'?'#e8e4f6':n.t==='entry'?'#eef1f5':'#fff';
+  const stroke=hub?C.navy:hub2?C.navy:n.t==='conv'?C.green:n.t==='post'?C.violet:n.t==='entry'?'#8795a3':'#b3bfca';
+  el('rect',{width:w,height:h,rx:12,fill,stroke,'stroke-width':hub2?2.5:1.6,'stroke-dasharray':n.t==='entry'?'6 4':null,filter:n.t==='entry'?null:'url(#sh)'},g);
+  if(n.t==='prod'){el('path',{d:`M0,12 a12,12 0 0 1 12,-12 h${w-24} a12,12 0 0 1 12,12 v6 h-${w} z`,fill:n.c},g)}
+  const dark=hub;const tcol=dark?'#fff':C.navy;
+  const top=n.t==='prod'?30:22;
+  const tt=el('text',{x:14,y:top,'font-family':'Georgia,serif','font-size':n.t==='entry'?13.5:15,'font-weight':700,fill:tcol},g);tt.textContent=n.title;
+  let y=top;
+  if(n.url){y+=17;const u=el('text',{x:14,y,'font-family':'ui-monospace,Menlo,monospace','font-size':11,fill:dark?'#ffb4a6':C.terra},g);u.textContent=n.url}
+  (n.lines||[]).forEach(l=>{y+=15;const t=el('text',{x:14,y,'font-family':'system-ui','font-size':11.5,fill:dark?'#dbe6ef':'#4a5866'},g);t.textContent=l});
+  g.addEventListener('click',ev=>{ev.stopPropagation();select(n.id)});
+});
+
+/* ---------- caminhos ---------- */
+const edgeEls=[];
+function anchor(n,s){const cx=n.x+n.w/2,cy=n.y+n.h/2;return s==='r'?[n.x+n.w,cy]:s==='l'?[n.x,cy]:s==='t'?[cx,n.y]:[cx,n.y+n.h]}
+function sides(a,b){const dx=(b.x+b.w/2)-(a.x+a.w/2),dy=(b.y+b.h/2)-(a.y+a.h/2);
+  const rx=Math.abs(dx)/((a.w+b.w)/2),ry=Math.abs(dy)/((a.h+b.h)/2);
+  if(rx>=ry)return dx>0?['r','l']:['l','r'];return dy>0?['b','t']:['t','b']}
+function drawEdge(e){
+  const [from,to,st,lab,opt={}]=e;const a=byId[from],b=byId[to];
+  let d,mid;
+  if(opt.pts2){ // polilinha: sai do bloco "from" (home), contorna e chega em "to"
+    const p=[[530,330],[556,330],[556,648],[530,648]];
+    d=`M${p[0]} L${p[1][0]-10},${p[1][1]} Q${p[1][0]},${p[1][1]} ${p[1][0]},${p[1][1]+10} L${p[2][0]},${p[2][1]-10} Q${p[2][0]},${p[2][1]} ${p[2][0]-10},${p[2][1]} L${p[3]}`;
+    mid=[556,490];
+  }else{
+    const sd=opt.sides||sides(a,b);const p0=anchor(a,sd[0]),p3=anchor(b,sd[1]);
+    const dist=Math.hypot(p3[0]-p0[0],p3[1]-p0[1]);const k=Math.max(18,dist*0.4);
+    const v=s=>s==='r'?[1,0]:s==='l'?[-1,0]:s==='b'?[0,1]:[0,-1];
+    const v0=v(sd[0]),v1=v(sd[1]);
+    const p1=[p0[0]+v0[0]*k,p0[1]+v0[1]*k],p2=[p3[0]+v1[0]*k,p3[1]+v1[1]*k];
+    d=`M${p0} C${p1} ${p2} ${p3}`;
+    mid=[(p0[0]+3*p1[0]+3*p2[0]+p3[0])/8,(p0[1]+3*p1[1]+3*p2[1]+p3[1])/8];
+  }
+  const col=mcol[st];const w=st==='cta'?3.2:st==='nav'?2.6:st==='bridge'?2.2:1.6;
+  const dash=st==='bridge'?'8 6':st==='entry'?'5 5':null;
+  const p=el('path',{d,fill:'none',stroke:col,'stroke-width':w,'stroke-dasharray':dash,'marker-end':`url(#m-${st})`,'stroke-linecap':'round'},gE);
+  let lg=null;
+  const text=opt.label||lab;
+  if(text){lg=el('g',{},gL);const tw=text.length*6.1+14;
+    el('rect',{x:mid[0]-tw/2,y:mid[1]-10,width:tw,height:20,rx:10,fill:'#fff',stroke:col,'stroke-width':1},lg);
+    const t=el('text',{x:mid[0],y:mid[1]+4,'text-anchor':'middle','font-family':'system-ui','font-size':11,fill:col==C.gray?'#5b6875':col,'font-weight':600},lg);t.textContent=text}
+  edgeEls.push({from,to,p,lg});
+}
+E.forEach(drawEdge);
+
+/* ---------- seleção ---------- */
+const info=document.getElementById('info');
+function select(id){
+  const n=byId[id];
+  const out=E.filter(e=>e[0]===id).map(e=>byId[e[1]].title);
+  const inn=E.filter(e=>e[1]===id).map(e=>byId[e[0]].title);
+  const nb=new Set([id]);E.forEach(e=>{if(e[0]===id)nb.add(e[1]);if(e[1]===id)nb.add(e[0])});
+  edgeEls.forEach(x=>{const on=x.from===id||x.to===id;x.p.style.opacity=on?1:.1;if(x.lg)x.lg.style.opacity=on?1:.08});
+  Object.entries(nodeEl).forEach(([k,g])=>{if(byId[k].t==='sticky'){g.style.opacity=.35;return}g.style.opacity=nb.has(k)?1:.3});
+  info.innerHTML=`<div><b>${n.title}</b> ${n.url?`<span class="u">${n.url}</span>`:''}<br>${n.desc||''}</div><div><b>Chega de:</b> ${inn.length?inn.join(' · '):'(ponto de partida)'}</div><div><b>Leva a:</b> ${out.length?out.join(' · '):'(fim do caminho)'}</div>`;
+}
+function clearSel(){edgeEls.forEach(x=>{x.p.style.opacity=1;if(x.lg)x.lg.style.opacity=1});Object.values(nodeEl).forEach(g=>g.style.opacity=1);info.innerHTML='<span>Clique em um bloco para ver o endereço, o que ele faz e de onde a pessoa vem.</span>'}
+
+/* ---------- pan / zoom ---------- */
+const stage=document.getElementById('stage');
+let vb={x:0,y:-130,w:2020,h:930};const home0={...vb};
+function setVB(){svg.setAttribute('viewBox',`${vb.x} ${vb.y} ${vb.w} ${vb.h}`)}
+function fit(){const r=stage.getBoundingClientRect();const ar=r.width/r.height;let w=2020,h=930;if(w/h<ar){w=h*ar}else{h=w/ar}vb={x:(2020-w)/2,y:-130+(930-h)/2,w,h};setVB()}
+function zoom(f,cx,cy){const r=svg.getBoundingClientRect();const px=cx==null?.5:(cx-r.left)/r.width,py=cy==null?.5:(cy-r.top)/r.height;
+  const nw=vb.w*f,nh=vb.h*f;vb={x:vb.x+(vb.w-nw)*px,y:vb.y+(vb.h-nh)*py,w:nw,h:nh};setVB()}
+stage.addEventListener('wheel',e=>{e.preventDefault();zoom(e.deltaY>0?1.12:.89,e.clientX,e.clientY)},{passive:false});
+let drag=null,moved=false;
+stage.addEventListener('pointerdown',e=>{if(e.target.closest('.tools'))return;drag={x:e.clientX,y:e.clientY};moved=false;stage.classList.add('drag')});
+window.addEventListener('pointermove',e=>{if(!drag)return;const r=svg.getBoundingClientRect();const dx=(e.clientX-drag.x)*vb.w/r.width,dy=(e.clientY-drag.y)*vb.h/r.height;if(Math.abs(e.clientX-drag.x)+Math.abs(e.clientY-drag.y)>3)moved=true;vb.x-=dx;vb.y-=dy;drag={x:e.clientX,y:e.clientY};setVB()});
+window.addEventListener('pointerup',()=>{drag=null;stage.classList.remove('drag')});
+stage.addEventListener('click',e=>{if(!moved&&!e.target.closest('.n'))clearSel()});
+document.getElementById('zi').onclick=()=>zoom(.8);document.getElementById('zo').onclick=()=>zoom(1.25);document.getElementById('zf').onclick=fit;
+window.addEventListener('resize',fit);fit();
+if(location.hash.startsWith('#sel='))select(location.hash.slice(5));
+</script>
+</body>
+</html>
