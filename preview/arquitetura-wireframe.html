@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Wireframe: nova estrutura do site da Aldeia Literária</title>
+<style>
+:root{--navy:#0D3756;--navy-d:#082640;--terra:#CC351C;--bg:#F1F5F9;--ink:#26303B;--line:rgba(13,55,86,.18)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Georgia,"Iowan Old Style",serif}
+.wrap{max-width:1100px;margin:0 auto;padding:24px 20px 80px}
+h1,h2,h3{font-family:Georgia,serif;color:var(--navy);line-height:1.2}
+h1{font-size:30px;margin:8px 0 4px}
+h2{font-size:22px;margin:48px 0 6px}
+.sub{color:#51606d;margin:0 0 16px}
+.tag{display:inline-block;font:700 11px/1 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;background:var(--terra);color:#fff;padding:5px 8px;border-radius:99px}
+.tag.grey{background:#6b7a88}
+.frame{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:14px 0 6px;box-shadow:0 6px 24px rgba(13,55,86,.08)}
+.bar{display:flex;align-items:center;gap:18px;padding:14px 20px;border-bottom:1px solid var(--line);font:600 14px system-ui,sans-serif;flex-wrap:wrap}
+.logo{font:700 18px Georgia,serif;color:var(--navy);margin-right:auto}
+.bar span{color:var(--ink)}
+.bar .cta{background:var(--terra);color:#fff;padding:9px 14px;border-radius:99px}
+.bar .new{outline:2px dashed var(--terra);outline-offset:3px;border-radius:4px}
+.hero{background:var(--navy);color:#fff;padding:44px 28px;text-align:center}
+.hero h3{color:#fff;font-size:30px;margin:0 0 8px}
+.hero p{margin:0 auto;max-width:560px;opacity:.9}
+.sect{padding:28px}
+.sect h3{margin:0 0 4px;font-size:21px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:16px}
+.card{border:1px solid var(--line);border-radius:18px;padding:20px;background:#fff;position:relative}
+.card.main{border:2px solid var(--navy)}
+.card .step{font:700 11px system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--terra)}
+.card h4{margin:6px 0 6px;font-size:19px;color:var(--navy)}
+.card ul{padding-left:18px;margin:8px 0 14px;font-size:15px}
+.btn{display:inline-block;font:700 13px system-ui,sans-serif;padding:10px 16px;border-radius:99px;background:var(--navy);color:#fff}
+.btn.t{background:var(--terra)}
+.ghost{border:2px dashed #aab5c0;color:#6b7a88;background:transparent;text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:170px}
+.link{font:600 14px system-ui,sans-serif;color:var(--navy);text-decoration:underline;margin-top:14px;display:inline-block}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}}
+table{width:100%;border-collapse:collapse;font:14px/1.45 system-ui,sans-serif;background:#fff}
+th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+th{background:var(--navy);color:#fff}
+td.y{color:#0a7a3c;font-weight:700}
+td.n{color:#9a2a17;font-weight:700}
+pre{background:var(--navy-d);color:#e8eef4;padding:18px 20px;border-radius:12px;overflow:auto;font:13px/1.6 ui-monospace,Menlo,Consolas,monospace}
+.note{background:#fff;border-left:4px solid var(--terra);padding:12px 16px;border-radius:6px;font:14px/1.5 system-ui,sans-serif;margin:12px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="tag">Wireframe · proposta</span>
+  <h1>Aldeia Literária: a escola, a trilha e os cursos</h1>
+  <p class="sub">Esboço (sem fotos e sem texto final) para visualizar a estrutura. Nomes de produto são provisórios.</p>
+
+  <h2>1. Antes e depois do menu</h2>
+  <p class="sub">Hoje o menu só leva a trechos da página de vendas de um curso. Na proposta, o menu leva a cursos.</p>
+  <div class="grid2">
+    <div>
+      <span class="tag grey">Hoje</span>
+      <div class="frame"><div class="bar"><div class="logo">Aldeia Literária</div><span>Quem conduz</span><span>Jornada</span><span>Dúvidas</span><span>Sobre</span><span>Blog</span><span class="cta">Entrar na lista de espera</span></div>
+      <div class="sect"><p style="margin:0;font-size:14px;font-family:system-ui">Cada item rola para um trecho da mesma página. Um CTA só, para um produto só.</p></div></div>
+    </div>
+    <div>
+      <span class="tag">Proposta</span>
+      <div class="frame"><div class="bar"><div class="logo">Aldeia Literária</div><span class="new">Cursos ▾</span><span class="new">Por onde começar</span><span>Professores</span><span>Blog</span><span>Sobre</span><span class="cta">Ver cursos</span></div>
+      <div class="sect"><p style="margin:0;font-size:14px;font-family:system-ui"><b>Cursos ▾</b> abre: <i>Comece</i> (curso gravado) · <i>Desenvolva</i> (curso de 18 meses) · Ver trilha completa. Itens tracejados são novos.</p></div></div>
+    </div>
+  </div>
+
+  <h2>2. Home como escola (Fase 2)</h2>
+  <p class="sub">O visitante escolhe pela situação dele (como na Alura e na Rocketseat), não pelo nome do produto.</p>
+  <div class="frame">
+    <div class="bar"><div class="logo">Aldeia Literária</div><span>Cursos ▾</span><span>Por onde começar</span><span>Professores</span><span>Blog</span><span>Sobre</span><span class="cta">Ver cursos</span></div>
+    <div class="hero"><h3>Aldeia Literária: escola para escritores iniciantes</h3><p>Você tem a ideia. Falta a técnica. Escolha por onde começar.</p></div>
+    <div class="sect">
+      <h3>Por onde você quer começar?</h3>
+      <p class="sub" style="margin:0">A trilha da Aldeia, do primeiro passo ao livro.</p>
+      <div class="cards">
+        <div class="card">
+          <div class="step">1 · Comece</div>
+          <h4>Primeiros Passos na Escrita Criativa</h4>
+          <div style="font-size:14px;color:#51606d">curso gravado · da Aldeia Literária</div>
+          <ul><li>Comece hoje, no seu ritmo</li><li>Aulas gravadas da Camila Veloso</li><li>Sem prazo de entrega</li></ul>
+          <span class="btn t">Ver o curso gravado</span>
+        </div>
+        <div class="card main">
+          <div class="step">2 · Desenvolva</div>
+          <h4>Escrita Criativa: Desenvolvimento e Prática</h4>
+          <div style="font-size:14px;color:#51606d">curso ao vivo · 18 meses</div>
+          <ul><li>Aula ao vivo toda quarta, 19h30</li><li>Feedback individual</li><li>Comunidade + certificado Anhanguera</li></ul>
+          <span class="btn">Ver o curso de 18 meses</span>
+        </div>
+        <div class="card ghost"><b>3 · Publique (futuro)</b><span style="font-size:14px">Espaço reservado para novos produtos: oficinas, leitura crítica, clube.</span></div>
+      </div>
+      <a class="link">Não sei qual escolher → Por onde começar</a>
+    </div>
+    <div class="sect" style="border-top:1px solid var(--line);background:var(--bg)"><b>Professores</b> · <b>Fundadora</b> · <b>Depoimentos</b> · <b>Blog recente</b> · <b>Lista de e-mails</b></div>
+  </div>
+  <div class="note"><b>Fase 1 (antes de janeiro):</b> a home continua sendo a venda do curso de 18 meses. Só entram o item de menu "Cursos", uma faixa "Está começando? Conheça o curso gravado" e a página nova do gravado.</div>
+
+  <h2>3. Página de cursos: tabela comparativa</h2>
+  <p class="sub">É o que evita confundir o curso gravado com a Aldeia completa, sem precisar de outra marca.</p>
+  <div class="frame"><div class="sect">
+    <table>
+      <tr><th></th><th>Comece<br><small>Primeiros Passos (gravado)</small></th><th>Desenvolva<br><small>Desenvolvimento e Prática</small></th></tr>
+      <tr><td>Para quem</td><td>Quem quer experimentar e aprender o básico, sem compromisso</td><td>Quem quer terminar o livro com acompanhamento</td></tr>
+      <tr><td>Formato</td><td>Aulas gravadas, no seu ritmo</td><td>Ao vivo, quartas 19h30, 18 meses</td></tr>
+      <tr><td>Feedback individual no seu texto</td><td class="n">Não inclui</td><td class="y">Inclui</td></tr>
+      <tr><td>Comunidade e sprints</td><td class="n">Não inclui*</td><td class="y">Inclui</td></tr>
+      <tr><td>Certificado de extensão (Anhanguera)</td><td class="n">Não inclui</td><td class="y">Inclui</td></tr>
+      <tr><td>Como entrar</td><td>Compra imediata</td><td>Lista de espera / matrícula</td></tr>
+    </table>
+    <p style="font:13px system-ui;color:#51606d;margin:8px 0 0">* Exemplo: preencha conforme o que o curso gravado realmente terá. Preço, prazo de acesso e abatimento na matrícula: a definir.</p>
+  </div></div>
+
+  <h2>4. Árvore completa</h2>
+<pre>aaldeialiteraria.com.br
+├─ /                                    a escola (Home)
+├─ /cursos/                             catálogo + trilha + tabela comparativa
+│   ├─ /cursos/primeiros-passos/                          (nome provisório) curso gravado
+│   └─ /cursos/escrita-criativa-desenvolvimento-e-pratica/   curso de 18 meses
+├─ /por-onde-comecar/                   guia de decisão (base: Guia atual)
+├─ /professores/                        lista (hoje não existe)
+│   ├─ /sobre-a-fundadora/
+│   ├─ /professores-laura-marques/
+│   ├─ /professores-lucas-oliveira/
+│   └─ /professora-lavinia/             (+ Ana Ribeiro, quando houver página)
+├─ /sobre/                              (hoje /novo-sobre/)
+├─ /blog/                               com chamada para a trilha em cada post
+└─ rodapé: /imprensa/ · /politica-de-cancelamento-e-reembolso/ · redes · CNPJ</pre>
+</div>
+</body>
+</html>
